@@ -1,14 +1,13 @@
 import express from "express";
 import morgan from "morgan";
+import sendResponse from "../utils/response.utils.js";
 
 const app = express();
 
 app.use(morgan("dev"));
 
 app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "running!!"
-    })
+    sendResponse(res, 200, "OK!!")
 })
 
 export default app;
